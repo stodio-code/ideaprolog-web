@@ -54,8 +54,8 @@ export default function HomePage() {
           <div className="relative">
             <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-2xl shadow-navy-950/20">
               <Image
-                src="/images/kegiatan/pelatihan-pengadaan.jpg"
-                alt="Dr. Ir. Nandang Sutisna memaparkan materi pengadaan barang/jasa"
+                src="/images/kegiatan/rapat-konsultasi.jpg"
+                alt="Tim Ideaprolog dalam rapat konsultasi bersama klien"
                 fill
                 preload
                 sizes="(min-width: 1024px) 50vw, 100vw"

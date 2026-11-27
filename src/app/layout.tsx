@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "id_ID",
     siteName: company.name,
-    images: ["/images/kegiatan/pelatihan-pengadaan.jpg"],
+    images: ["/images/kegiatan/rapat-konsultasi.jpg"],
   },
 };
 

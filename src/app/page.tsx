@@ -21,8 +21,8 @@ export default function HomePage() {
           aria-hidden
           className="absolute -right-40 -top-40 size-[36rem] rounded-full bg-brand-100/70 blur-3xl"
         />
-        <Container className="relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:py-28">
-          <div>
+        <Container className="relative py-16 sm:py-20 lg:py-28">
+          <div className="mx-auto max-w-3xl text-center">
             <p className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-brand-700 shadow-sm ring-1 ring-brand-100">
               <span className="size-2 rounded-full bg-brand-500" />
               {company.tagline}
@@ -32,7 +32,7 @@ export default function HomePage() {
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-slate-700 text-pretty">{company.hero.lead}</p>
             <p className="mt-4 text-lg leading-relaxed text-slate-600 text-pretty">{company.hero.body}</p>
-            <div className="mt-10 flex flex-wrap gap-4">
+            <div className="mt-10 flex flex-wrap justify-center gap-4">
               <a
                 href={contact.contactUrl}
                 target="_blank"
@@ -48,26 +48,6 @@ export default function HomePage() {
               >
                 Lihat Unit Bisnis
               </a>
-            </div>
-          </div>
-
-          <div className="relative">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-2xl shadow-navy-950/20">
-              <Image
-                src="/images/kegiatan/rapat-konsultasi.jpg"
-                alt="Tim Ideaprolog dalam rapat konsultasi bersama klien"
-                fill
-                preload
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-6 left-4 flex items-center gap-3 rounded-2xl bg-white p-4 shadow-xl ring-1 ring-slate-100 sm:left-8">
-              <Image src={company.logo.icon} alt="" width={48} height={48} className="size-12" />
-              <div>
-                <p className="text-sm font-bold text-navy-950">Spesialis pengadaan</p>
-                <p className="text-xs text-slate-500">Regulasi, SOP &amp; e-Procurement</p>
-              </div>
             </div>
           </div>
         </Container>

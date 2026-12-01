@@ -6,7 +6,8 @@
 export const site = {
   name: "PT Ideaprolog Indonesia",
   shortName: "Ideaprolog",
-  url: "https://www.ideaprolog.com",
+  // Domain utama yang aktif. Ganti ke https://www.ideaprolog.com bila www sudah punya DNS & dijadikan domain utama di Vercel.
+  url: "https://ideaprolog.com",
   title: "PT Ideaprolog Indonesia — Konsultan Pengadaan, Manajemen Risiko & Idea Training Center",
   description:
     "Layanan konsultansi tata kelola pengadaan, penyusunan HPS, manajemen kontrak, dan pelatihan profesional untuk instansi pemerintah, BUMN, BUMD, dan korporasi.",

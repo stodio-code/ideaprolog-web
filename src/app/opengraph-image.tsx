@@ -34,7 +34,7 @@ export default async function OpenGraphImage() {
             Konsultansi pengadaan, manajemen risiko & HPS, serta Idea Training Center
           </div>
         </div>
-        <div style={{ display: "flex", fontSize: 24, color: "#7cd0c9" }}>www.ideaprolog.com</div>
+        <div style={{ display: "flex", fontSize: 24, color: "#7cd0c9" }}>ideaprolog.com</div>
       </div>
     ),
     size,

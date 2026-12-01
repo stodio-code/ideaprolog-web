@@ -52,12 +52,12 @@
 ---
 
 ## Hari 4 — Polish UI, Animasi, SEO Teknis & Staging Vercel
-- [ ] Sempurnakan responsivitas di seluruh breakpoint (Mobile 360px, Tablet 768px, Desktop 1280px+).
-- [ ] Cek dan haluskan animasi *scroll-reveal* & hero (pastikan `prefers-reduced-motion` dihormati).
-- [ ] Pasang Metadata SEO unik di setiap halaman (`title`, `description`, Open Graph).
-- [ ] Buat `src/app/sitemap.ts`, `src/app/robots.ts`, dan JSON-LD Schema (`Organization` & `Course`).
-- [ ] Audit performa gambar (`next/image`) dan jalankan `npm run lint` serta `npm run build` hingga 0 error.
-- [ ] Deploy preview/staging ke Vercel dan uji seluruh alur (filter, download PDF, submit form, redirect WhatsApp).
+- [x] Sempurnakan responsivitas di seluruh breakpoint (Mobile 360px, Tablet 768px, Desktop 1280px+).
+- [x] Cek dan haluskan animasi *scroll-reveal* & hero (pastikan `prefers-reduced-motion` dihormati). _(Sengaja tanpa scroll-reveal per section; animasi hero, marquee, dan menu berhenti saat reduced motion.)_
+- [x] Pasang Metadata SEO unik di setiap halaman (`title`, `description`, Open Graph).
+- [x] Buat `src/app/sitemap.ts`, `src/app/robots.ts`, dan JSON-LD Schema (`Organization` & `Course`).
+- [x] Audit performa gambar (`next/image`) dan jalankan `npm run lint` serta `npm run build` hingga 0 error.
+- [x] Deploy preview/staging ke Vercel dan uji seluruh alur (filter, download PDF, submit form, redirect WhatsApp). _(Preview Ready; alur UI diuji lokal; form di preview 503 sampai env Gmail diisi di Vercel.)_
 
 ---
 

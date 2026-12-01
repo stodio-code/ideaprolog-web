@@ -7,12 +7,14 @@ import { Section } from "@/components/ui/section";
 import { TrackedAnchor } from "@/components/ui/tracked-link";
 import { contactInfo } from "@/data/site";
 import { WHATSAPP_DISPLAY, whatsappUrl } from "@/lib/whatsapp";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Hubungi Kami",
   description:
     "Ajukan permintaan proposal (RFP) layanan konsultansi pengadaan atau daftar dan minta jadwal in-house training di Idea Training Center.",
-};
+  path: "/hubungi-kami",
+});
 
 export default function HubungiKamiPage() {
   return (

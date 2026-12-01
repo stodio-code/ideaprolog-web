@@ -10,12 +10,14 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { clients } from "@/data/clients";
 import { caseStudies, clientTotalNote, sectors } from "@/data/portfolio";
 import { documents } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Portofolio & Klien",
   description:
     "Rekam jejak PT Ideaprolog Indonesia mendampingi klien di sektor energi, infrastruktur, perbankan, BUMN/BUMD, kementerian, pemerintah daerah, dan korporasi.",
-};
+  path: "/portofolio",
+});
 
 export default function PortofolioPage() {
   return (
@@ -35,7 +37,7 @@ export default function PortofolioPage() {
 
       <Section id="klien" labelledBy="klien-title">
         <SectionHeading id="klien-title" title="Sebagian klien yang telah kami dampingi" />
-        <ul className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-slate-200 ring-1 ring-slate-200 sm:grid-cols-3 lg:grid-cols-5">
+        <ul className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-slate-200 ring-1 ring-slate-200 md:grid-cols-5">
           {clients.map((c) => {
             const ratio = c.width / c.height;
             return (

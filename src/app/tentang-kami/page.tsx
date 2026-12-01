@@ -12,12 +12,14 @@ import { ecosystemRoles, history, methodology, mission, teamOrder, values, visio
 import { activities, team } from "@/data/company";
 import { documents } from "@/data/site";
 import { cn } from "@/lib/cn";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Tentang Kami",
   description:
     "Profil PT Ideaprolog Indonesia: sejarah, visi dan misi, nilai kejujuran dan integritas, metodologi kerja berbasis mitigasi risiko, serta pimpinan dan tim ahli kami.",
-};
+  path: "/tentang-kami",
+});
 
 const members = teamOrder
   .map((slug) => team.find((m) => m.slug === slug))

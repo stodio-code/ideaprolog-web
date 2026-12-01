@@ -1,0 +1,9 @@
+# Jangan unggah ke Vercel saat `vercel deploy` dari mesin lokal.
+_migration_assets
+.env*
+!.env.example
+.claude
+.agents
+.playwright-cli
+.taste-skill
+*.md

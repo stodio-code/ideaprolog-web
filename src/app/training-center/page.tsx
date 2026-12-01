@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CourseListJsonLd } from "@/components/seo/json-ld";
 import { TrainingCatalogFromUrl } from "@/components/training/training-catalog";
 import { ButtonIcon, ButtonLink } from "@/components/ui/button";
 import { ClosingCta } from "@/components/ui/closing-cta";
@@ -8,18 +9,21 @@ import { pdfExists } from "@/components/ui/pdf-download-button";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { trainingPrograms, trainingServices } from "@/data/trainings";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Idea Training Center",
   description:
     "Jadwal public training, in-house training, dan persiapan sertifikasi BNSP & AAPM: risiko hukum pengadaan, penyusunan HPS, manajemen kontrak, dan tata kelola BUMN & BJR.",
-};
+  path: "/training-center",
+});
 
 export default function TrainingCenterPage() {
   const silabusAvailable = Object.fromEntries(trainingPrograms.map((p) => [p.slug, pdfExists(p.silabus.href)]));
 
   return (
     <>
+      <CourseListJsonLd />
       <PageIntro
         kicker="Idea Training Center"
         title="Pelatihan pengadaan yang diajar langsung oleh para praktisi"

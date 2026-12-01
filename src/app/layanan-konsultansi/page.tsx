@@ -8,12 +8,14 @@ import { PdfDownloadButton } from "@/components/ui/pdf-download-button";
 import { servicePackages } from "@/data/services";
 import { documents } from "@/data/site";
 import { cn } from "@/lib/cn";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Layanan Konsultansi",
   description:
     "Empat layanan konsultansi pengadaan: pedoman & SOP pengadaan BUMN/BUMD, probity advisory proyek strategis, manajemen risiko hukum & BJR, serta review kontrak dan pendampingan sengketa.",
-};
+  path: "/layanan-konsultansi",
+});
 
 export default function LayananKonsultansiPage() {
   return (

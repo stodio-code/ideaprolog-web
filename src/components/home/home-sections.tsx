@@ -9,6 +9,7 @@ import { capabilityMetrics, founderQuote, whyUs } from "@/data/about";
 import { clientTotalNote, sectors } from "@/data/portfolio";
 import { pillars } from "@/data/services";
 import { documents } from "@/data/site";
+import { cn } from "@/lib/cn";
 
 /** Beranda blok 3: Grid 3 Pilar Layanan. */
 export function PillarsSection() {
@@ -20,18 +21,23 @@ export function PillarsSection() {
         description="Dari aturan main, pengendalian risiko proyek, hingga kompetensi tim pengadaan. Ketiganya saling menguatkan."
       />
       <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {pillars.map((pillar) => (
-          <li key={pillar.slug} className="flex">
+        {pillars.map((pillar, i) => (
+          <li key={pillar.slug} className={cn("flex", i === 2 && "md:col-span-2 lg:col-span-1")}>
             <Link
               href={pillar.href}
               className="group flex w-full flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-slate-200/80 transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-28px_rgba(15,35,66,0.45)] hover:ring-slate-300"
             >
-              <div className="relative aspect-[16/10] overflow-hidden bg-surface-sunken">
+              <div
+                className={cn(
+                  "relative aspect-[16/10] overflow-hidden bg-surface-sunken",
+                  i === 2 && "md:aspect-[21/9] lg:aspect-[16/10]",
+                )}
+              >
                 <Image
                   src={pillar.image.src}
                   alt={pillar.image.alt}
                   fill
-                  sizes="(min-width: 1024px) 26rem, (min-width: 768px) 50vw, 100vw"
+                  sizes={i === 2 ? "(min-width: 1024px) 26rem, 100vw" : "(min-width: 1024px) 26rem, (min-width: 768px) 50vw, 100vw"}
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
               </div>
@@ -152,11 +158,11 @@ export function PortfolioHighlight() {
       </div>
 
       <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        {sectors.map((sector) => {
+        {sectors.map((sector, i) => {
           const shown = sector.clients.slice(0, 3);
           const more = sector.clients.length - shown.length;
           return (
-            <li key={sector.slug}>
+            <li key={sector.slug} className={cn(i === sectors.length - 1 && "sm:col-span-2 lg:col-span-1")}>
               <Link
                 href={`/portofolio#${sector.slug}`}
                 className="group flex h-full flex-col rounded-3xl bg-white/[0.04] p-6 ring-1 ring-inset ring-white/10 transition-[background-color,box-shadow,transform] duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/[0.07] hover:ring-white/20"

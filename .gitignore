@@ -42,3 +42,6 @@ next-env.d.ts
 
 # aset migrasi WordPress lama (berisi data pribadi), simpan lokal saja
 /_migration_assets/
+
+# playwright-cli snapshots and artifacts
+/.playwright-cli/

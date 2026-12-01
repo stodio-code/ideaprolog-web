@@ -11,7 +11,6 @@ export type Pillar = {
   points: string[];
   href: string;
   cta: string;
-  image: { src: string; alt: string; width: number; height: number };
 };
 
 export const pillars: Pillar[] = [
@@ -23,12 +22,6 @@ export const pillars: Pillar[] = [
     points: ["Perdir & SOP PBJ BUMN/BUMD", "SOP PBJ Pemerintah (K/L/D/I)", "Riset & benchmarking pengadaan"],
     href: "/layanan-konsultansi#pedoman-sop",
     cta: "Lihat layanan tata kelola",
-    image: {
-      src: "/images/kegiatan/rapat-konsultasi.jpg",
-      alt: "Tim Ideaprolog dalam rapat konsultasi bersama klien",
-      width: 1280,
-      height: 720,
-    },
   },
   {
     slug: "risiko-hps-audit",
@@ -38,12 +31,6 @@ export const pillars: Pillar[] = [
     points: ["Owner's estimate / HPS akuntabel", "Probity advisory proyek strategis", "Review kontrak & mitigasi sengketa"],
     href: "/layanan-konsultansi#probity-advisory",
     cta: "Lihat layanan risiko & audit",
-    image: {
-      src: "/images/kegiatan/diskusi-klien.png",
-      alt: "Diskusi pendampingan pengadaan bersama klien",
-      width: 720,
-      height: 480,
-    },
   },
   {
     slug: "training-center",
@@ -53,12 +40,6 @@ export const pillars: Pillar[] = [
     points: ["Public & in-house training", "Sertifikasi BNSP & AAPM", "Webinar lintas lokasi"],
     href: "/training-center",
     cta: "Lihat program pelatihan",
-    image: {
-      src: "/images/kegiatan/presentasi-founder.png",
-      alt: "Pemateri Ideaprolog menyampaikan materi pelatihan pengadaan di depan peserta",
-      width: 720,
-      height: 480,
-    },
   },
 ];
 

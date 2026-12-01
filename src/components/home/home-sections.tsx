@@ -1,13 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ButtonIcon, ButtonLink } from "@/components/ui/button";
-import { ArrowRightIcon, CheckIcon, LeaderIcon, ScaleIcon, ShieldCheckIcon } from "@/components/ui/icons";
+import { ArrowRightIcon, LeaderIcon, ScaleIcon, ShieldCheckIcon } from "@/components/ui/icons";
 import { PdfDownloadButton } from "@/components/ui/pdf-download-button";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { capabilityMetrics, founderQuote, whyUs } from "@/data/about";
 import { clientTotalNote, sectors } from "@/data/portfolio";
 import { pillars } from "@/data/services";
+import { PillarExplorer } from "./pillar-explorer";
 import { documents } from "@/data/site";
 import { cn } from "@/lib/cn";
 
@@ -20,47 +21,7 @@ export function PillarsSection() {
         title="Tiga pilar layanan untuk pengadaan yang efisien dan akuntabel"
         description="Dari aturan main, pengendalian risiko proyek, hingga kompetensi tim pengadaan. Ketiganya saling menguatkan."
       />
-      <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {pillars.map((pillar, i) => (
-          <li key={pillar.slug} className={cn("flex", i === 2 && "md:col-span-2 lg:col-span-1")}>
-            <Link
-              href={pillar.href}
-              className="group flex w-full flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-slate-200/80 transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-28px_rgba(15,35,66,0.45)] hover:ring-slate-300"
-            >
-              <div
-                className={cn(
-                  "relative aspect-[16/10] overflow-hidden bg-surface-sunken",
-                  i === 2 && "md:aspect-[21/9] lg:aspect-[16/10]",
-                )}
-              >
-                <Image
-                  src={pillar.image.src}
-                  alt={pillar.image.alt}
-                  fill
-                  sizes={i === 2 ? "(min-width: 1024px) 26rem, 100vw" : "(min-width: 1024px) 26rem, (min-width: 768px) 50vw, 100vw"}
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                />
-              </div>
-              <div className="flex flex-1 flex-col p-6 sm:p-8">
-                <h3 className="text-xl leading-snug font-bold tracking-tight text-navy-900">{pillar.title}</h3>
-                <p className="mt-3 leading-relaxed text-ink-muted">{pillar.summary}</p>
-                <ul className="mt-6 space-y-2.5 text-sm text-ink">
-                  {pillar.points.map((point) => (
-                    <li key={point} className="flex gap-2.5">
-                      <CheckIcon className="mt-0.5 size-4 shrink-0 text-teal-600" />
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-                <span className="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-semibold text-teal-700">
-                  {pillar.cta}
-                  <ArrowRightIcon className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                </span>
-              </div>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <PillarExplorer pillars={pillars} />
     </Section>
   );
 }
@@ -73,14 +34,13 @@ export function WhyUsSection() {
     <Section id="mengapa-ideaprolog" tone="muted" labelledBy="mengapa-title">
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="relative lg:col-span-5">
-          {/* Foto lanskap 16:9 dipotong ke 4:5 berpusat di wajah; `sizes` memperhitungkan lebar crop. */}
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-surface-sunken sm:aspect-[16/10] lg:aspect-[4/5]">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-surface-sunken sm:aspect-square lg:aspect-[4/5]">
             <Image
-              src="/images/kegiatan/founder-konsultasi.jpg"
-              alt="Dr. Ir. Nandang Sutisna, S.H., M.B.A. bekerja di depan laptop dalam sesi konsultasi"
+              src="/images/kegiatan/direktur-ppi-2026-11.jpg"
+              alt="Potret Dr. Ir. Nandang Sutisna, S.H., M.B.A."
               fill
-              sizes="(min-width: 1024px) 1100px, (min-width: 640px) 100vw, 230vw"
-              className="object-cover object-[43%_30%] sm:object-[50%_30%] lg:object-[43%_30%]"
+              sizes="(min-width: 1024px) 600px, 100vw"
+              className="object-cover object-[50%_30%]"
             />
           </div>
         </div>

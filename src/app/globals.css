@@ -134,3 +134,127 @@ body {
     transition-duration: 1ms !important;
   }
 }
+
+/*
+ * Animasi ilustrasi pilar (src/components/home/pillar-scenes.tsx). Tampilan dasar = kondisi akhir; animasi memakai
+ * fill-mode `backwards` sehingga elemen menahan kondisi awal hanya sampai
+ * gilirannya (--d). Dengan reduced motion, kondisi akhir langsung tampil.
+ */
+
+.ps-scene {
+  font-family: var(--font-sans);
+}
+
+.ps-scene * {
+  transform-box: fill-box;
+}
+
+.ps-growX,
+.ps-growY,
+.ps-fade,
+.ps-pop,
+.ps-draw,
+.ps-move,
+.ps-ring,
+.ps-rise {
+  animation-duration: 700ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: backwards;
+  animation-delay: var(--d, 0ms);
+}
+
+.ps-growX {
+  transform-origin: left center;
+  animation-name: ps-growX;
+}
+.ps-growY {
+  transform-origin: center bottom;
+  animation-name: ps-growY;
+}
+.ps-fade {
+  animation-name: ps-fade;
+}
+.ps-pop {
+  transform-origin: center;
+  animation-name: ps-pop;
+  animation-duration: 500ms;
+}
+.ps-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation-name: ps-draw;
+  animation-duration: 450ms;
+}
+.ps-move {
+  animation-name: ps-move;
+  animation-duration: 900ms;
+}
+.ps-ring {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 18;
+  animation-name: ps-ring;
+  animation-duration: 1600ms;
+}
+.ps-rise {
+  animation-name: ps-rise;
+}
+.ps-stamp {
+  transform-origin: center;
+  animation: ps-stamp 450ms cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes ps-growX {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes ps-growY {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes ps-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ps-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+@keyframes ps-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes ps-move {
+  from {
+    transform: translate(var(--fx, 0px), var(--fy, 0px));
+  }
+}
+@keyframes ps-ring {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+@keyframes ps-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes ps-stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.6) rotate(-14deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-scene * {
+    animation: none !important;
+  }
+}

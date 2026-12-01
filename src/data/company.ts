@@ -354,13 +354,6 @@ export const team: TeamMember[] = [
 
 export const activities: Activity[] = [
   {
-    src: "/images/kegiatan/pelatihan-pengadaan.jpg",
-    alt: "Nandang Sutisna memaparkan materi pelatihan pengadaan",
-    caption: "Pelatihan pengadaan barang/jasa",
-    width: 2048,
-    height: 1153,
-  },
-  {
     src: "/images/kegiatan/rapat-konsultasi.jpg",
     alt: "Tim Ideaprolog dalam rapat konsultasi bersama klien",
     caption: "Rapat konsultasi bersama klien",

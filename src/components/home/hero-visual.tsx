@@ -75,16 +75,20 @@ export function HeroVisual({ stages }: { stages: FlowStage[] }) {
   return (
     <div
       ref={frameRef}
-      className="relative overflow-hidden rounded-t-[2rem] bg-[radial-gradient(120%_90%_at_50%_0%,rgba(124,208,201,0.14),transparent_60%),linear-gradient(180deg,rgba(22,42,75,0.9),rgba(10,23,45,1))] ring-1 ring-inset ring-white/10 sm:rounded-t-[2.5rem]"
+      className={[
+        "relative",
+        // Tanpa bingkai: tepi atas-bawah (dan kiri-kanan di layar lebar) memudar ke latar hero.
+        "[mask-image:linear-gradient(to_bottom,transparent,#000_16%,#000_74%,transparent)]",
+        "sm:[mask-image:linear-gradient(to_bottom,transparent,#000_16%,#000_74%,transparent),radial-gradient(ellipse_62%_120%_at_50%_50%,#000_62%,transparent_100%)]",
+        "sm:[mask-composite:intersect] sm:[-webkit-mask-composite:source-in]",
+      ].join(" ")}
     >
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-300/50 to-transparent" />
       <canvas
         ref={canvasRef}
         role="img"
         aria-label="Ilustrasi siklus pengadaan: perencanaan, penyusunan HPS, pemilihan penyedia, kontrak, hingga audit, setiap tahap diperiksa dan tercentang."
-        className="block h-[30rem] w-full opacity-0 transition-opacity duration-700 data-[ready=true]:opacity-100 sm:h-[26rem] lg:h-[28rem]"
+        className="block h-[32rem] w-full opacity-0 transition-opacity duration-700 data-[ready=true]:opacity-100 sm:h-[28rem] lg:h-[31rem]"
       />
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-navy-950 to-transparent" />
     </div>
   );
 }

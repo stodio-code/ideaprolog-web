@@ -106,7 +106,7 @@ export function createProcurementFlow(canvas: HTMLCanvasElement, opts: FlowOptio
       if (vertical) {
         return { x: w * 0.16 + Math.sin(t * Math.PI * 1.5) * w * 0.05, y: h * 0.1 + t * h * 0.74 };
       }
-      return { x: w * 0.11 + t * w * 0.78, y: h * 0.47 + Math.sin(t * Math.PI * 2) * h * 0.1 };
+      return { x: w * 0.15 + t * w * 0.7, y: h * 0.5 + Math.sin(t * Math.PI * 2) * h * 0.1 };
     });
     curve = catmullRom(nodes, SAMPLES_PER_SEGMENT);
 

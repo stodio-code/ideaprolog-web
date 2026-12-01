@@ -224,85 +224,113 @@ function RiskScene() {
   );
 }
 
-/* ---------- Pilar 3: Idea Training Center ---------- */
+/* ---------- Pilar 3: Idea Training Center (peningkatan kompetensi SDM) ---------- */
 
-const modules = ["Modul 1  Jenis kontrak", "Modul 2  Perubahan pekerjaan", "Modul 3  Klaim & denda", "Modul 4  Serah terima"];
-const participants = [
-  { i: "AR", c: C.navy },
-  { i: "SW", c: C.teal },
-  { i: "DP", c: C.navy800 },
-  { i: "RH", c: C.teal700 },
-  { i: "YT", c: C.navy },
-  { i: "MF", c: C.teal },
+const RC = { x: 230, y: 222, r: 108 };
+const axes = ["Perencanaan", "HPS", "Pemilihan", "Kontrak", "Hukum & BJR"];
+const before = [0.46, 0.34, 0.5, 0.4, 0.3];
+const after = [0.9, 0.84, 0.92, 0.86, 0.8];
+const angle = (i: number) => (-90 + i * 72) * (Math.PI / 180);
+const pt = (i: number, v: number) => ({ x: RC.x + Math.cos(angle(i)) * RC.r * v, y: RC.y + Math.sin(angle(i)) * RC.r * v });
+const poly = (values: number[]) =>
+  values
+    .map((v, i) => pt(i, v))
+    .map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`)
+    .join(" ");
+const labelAnchor = (i: number) => (i === 0 ? "middle" : i < 3 ? "start" : "end");
+
+const path = [
+  { title: "Asesmen kebutuhan", text: "Pemetaan kesenjangan kompetensi" },
+  { title: "In-house training", text: "Materi sesuai proses organisasi" },
+  { title: "Uji kompetensi", text: "Pre-test, post-test, studi kasus" },
+  { title: "Sertifikasi", text: "BNSP & AAPM" },
 ];
+const team = [C.teal300, "#4bb4ad", C.teal, C.teal100, C.navy200];
 
 function TrainingScene() {
   return (
     <>
-      <Panel viewBox="0 0 460 400" label="Kelas pelatihan dengan modul yang diselesaikan berurutan dan peserta yang bergabung">
-        <rect x={20} y={20} width={420} height={290} rx={18} fill={C.navy} />
-        <text x={48} y={58} fontSize={13} fontWeight={600} fill={C.teal300}>
-          Idea Training Center
+      <Panel viewBox="0 0 460 400" label="Peta kompetensi tim pengadaan sebelum dan sesudah pelatihan, meningkat di lima bidang">
+        <Card w={420} h={360} />
+        <text x={48} y={58} fontSize={16} fontWeight={600} fill={C.navy}>
+          Peta kompetensi tim pengadaan
         </text>
-        <text x={48} y={84} fontSize={18} fontWeight={700} fill="white">
-          Manajemen Kontrak Pengadaan
-        </text>
-        {modules.map((m, i) => {
-          const y = 120 + i * 46;
+        {[1, 0.66, 0.33].map((v) => (
+          <polygon key={v} points={poly(axes.map(() => v))} fill="none" stroke={C.line} />
+        ))}
+        {axes.map((label, i) => {
+          const end = pt(i, 1);
+          const l = pt(i, 1.2);
           return (
-            <g key={m}>
-              <text x={48} y={y} fontSize={13} fill="#c3cee2">
-                {m}
+            <g key={label}>
+              <line x1={RC.x} y1={RC.y} x2={end.x} y2={end.y} stroke={C.line} />
+              <text x={l.x} y={l.y + 4} textAnchor={labelAnchor(i)} fontSize={12.5} fill={C.muted}>
+                {label}
               </text>
-              <rect x={48} y={y + 10} width={364} height={7} rx={3.5} fill="rgba(255,255,255,0.14)" />
-              <rect className="ps-growX" style={d(700 + i * 420)} x={48} y={y + 10} width={364} height={7} rx={3.5} fill={C.teal300} />
             </g>
           );
         })}
-        {participants.map((p, i) => (
-          <g key={p.i} className="ps-pop" style={d(150 + i * 110)}>
-            <circle cx={58 + i * 44} cy={350} r={19} fill={p.c} stroke="white" strokeWidth={3} />
-            <text x={58 + i * 44} y={355} textAnchor="middle" fontSize={12} fontWeight={700} fill="white">
-              {p.i}
-            </text>
-          </g>
-        ))}
-        <text className="ps-fade" style={d(900)} x={330} y={355} fontSize={13} fill={C.muted}>
-          Peserta hadir
-        </text>
-      </Panel>
-      <Panel viewBox="0 0 400 400" label="Kompetensi peserta meningkat dan sertifikat BNSP dan AAPM diterbitkan">
-        <text x={24} y={44} fontSize={16} fontWeight={600} fill={C.navy}>
-          Kompetensi peserta
-        </text>
-        <g transform="translate(122 152) rotate(-90)">
-          <circle r={64} fill="none" stroke={C.navy100} strokeWidth={14} />
-          <circle className="ps-ring" style={d(900)} r={64} fill="none" stroke={C.teal} strokeWidth={14} strokeLinecap="round" pathLength={100} />
-        </g>
-        <text x={122} y={148} textAnchor="middle" fontSize={15} fontWeight={700} fill={C.navy}>
-          Kompeten
-        </text>
-        <text x={122} y={168} textAnchor="middle" fontSize={12} fill={C.muted}>
-          sesuai standar
-        </text>
-        {["Pre-test", "Post-test"].map((label, i) => (
-          <g key={label}>
-            <text x={232} y={118 + i * 52} fontSize={13} fill={C.muted}>
-              {label}
-            </text>
-            <rect x={232} y={128 + i * 52} width={140} height={8} rx={4} fill={C.navy100} />
-            <rect className="ps-growX" style={d(1200 + i * 500)} x={232} y={128 + i * 52} width={i ? 128 : 70} height={8} rx={4} fill={i ? C.teal : C.navy200} />
-          </g>
-        ))}
-        <g className="ps-rise" style={d(2300)}>
-          <rect x={20} y={258} width={360} height={112} rx={16} fill="white" stroke={C.line} />
-          <circle cx={74} cy={314} r={26} fill={C.teal50} stroke={C.teal} strokeWidth={2} />
-          <path d="M65 314 l6 6 l12 -13" fill="none" stroke={C.teal} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
-          <text x={116} y={306} fontSize={16} fontWeight={700} fill={C.navy}>
-            Sertifikat kompetensi
+        <polygon className="ps-fade" style={d(150)} points={poly(before)} fill={C.navy200} fillOpacity={0.45} stroke={C.navy200} strokeWidth={2} />
+        <polygon
+          className="ps-expand"
+          style={{ ...d(700), transformOrigin: `${RC.x}px ${RC.y}px` }}
+          points={poly(after)}
+          fill={C.teal}
+          fillOpacity={0.18}
+          stroke={C.teal}
+          strokeWidth={2.5}
+          strokeLinejoin="round"
+        />
+        {after.map((v, i) => {
+          const p = pt(i, v);
+          return <circle key={i} className="ps-pop" style={d(1700 + i * 90)} cx={p.x} cy={p.y} r={5} fill={C.teal} stroke="white" strokeWidth={2} />;
+        })}
+        <g fontSize={12} fill={C.muted}>
+          <rect x={48} y={358} width={14} height={8} rx={4} fill={C.navy200} />
+          <text x={68} y={366}>
+            Sebelum
           </text>
-          <text x={116} y={330} fontSize={13} fill={C.muted}>
-            BNSP &amp; AAPM
+          <rect x={140} y={358} width={14} height={8} rx={4} fill={C.teal} />
+          <text x={160} y={366}>
+            Sesudah pelatihan
+          </text>
+        </g>
+      </Panel>
+      <Panel viewBox="0 0 400 400" label="Jalur pengembangan SDM: asesmen, in-house training, uji kompetensi, hingga sertifikasi">
+        <text x={24} y={44} fontSize={16} fontWeight={600} fill={C.navy}>
+          Jalur pengembangan SDM
+        </text>
+        {path.map((step, i) => {
+          const y = 84 + i * 64;
+          return (
+            <g key={step.title}>
+              {i < path.length - 1 && (
+                <>
+                  <line x1={44} x2={44} y1={y + 14} y2={y + 50} stroke={C.line} strokeWidth={2} />
+                  <line className="ps-draw" style={d(700 + i * 450)} x1={44} x2={44} y1={y + 14} y2={y + 50} pathLength={1} stroke={C.teal} strokeWidth={2} />
+                </>
+              )}
+              <circle cx={44} cy={y} r={13} fill="white" stroke={C.navy200} strokeDasharray="3 3" />
+              <Check cx={44} cy={y} delay={400 + i * 450} />
+              <text x={72} y={y - 2} fontSize={14.5} fontWeight={600} fill={C.navy}>
+                {step.title}
+              </text>
+              <text x={72} y={y + 16} fontSize={12.5} fill={C.muted}>
+                {step.text}
+              </text>
+            </g>
+          );
+        })}
+        <g className="ps-rise" style={d(2400)}>
+          <rect x={20} y={322} width={360} height={58} rx={16} fill={C.navy} />
+          {team.map((c, i) => (
+            <circle key={i} cx={52 + i * 22} cy={351} r={14} fill={c} stroke={C.navy} strokeWidth={3} />
+          ))}
+          <text x={168} y={349} fontSize={14} fontWeight={700} fill="white">
+            Tim tersertifikasi
+          </text>
+          <text x={168} y={367} fontSize={12} fill={C.teal300}>
+            Kompeten sesuai standar
           </text>
         </g>
       </Panel>

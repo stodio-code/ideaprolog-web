@@ -1,5 +1,4 @@
 import { ButtonIcon, ButtonLink } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { HeroVisual } from "./hero-visual";
@@ -31,9 +30,12 @@ export function HomeHero() {
 
       <Container className="text-center">
         <div className="animate-enter">
-          <Badge tone="on-dark" dot>
-            Mendampingi BUMN, BUMD &amp; instansi pemerintah sejak 2017
-          </Badge>
+          <span className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-white/6 px-2.5 py-1 font-semibold text-teal-200 ring-1 ring-white/15 ring-inset sm:gap-2 sm:px-3">
+            <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-current" />
+            <span className="text-[clamp(0.625rem,2.7vw,0.75rem)] min-[360px]:whitespace-nowrap">
+              Partner BUMN, BUMD &amp; instansi pemerintah sejak 2017
+            </span>
+          </span>
         </div>
 
         <h1
@@ -62,9 +64,9 @@ export function HomeHero() {
         </div>
       </Container>
 
-      <Container className="mt-14 animate-enter-visual [animation-delay:380ms] sm:mt-16">
+      <div className="mx-auto mt-6 w-full max-w-[90rem] animate-enter-visual [animation-delay:380ms] sm:mt-8">
         <HeroVisual stages={stages} />
-      </Container>
+      </div>
     </section>
   );
 }

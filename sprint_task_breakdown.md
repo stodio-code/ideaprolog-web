@@ -20,19 +20,19 @@
 ---
 
 ## Hari 2 — Halaman Beranda, Tentang Kami, Layanan & Portofolio
-- [ ] Siapkan file data terstruktur:
-  - [ ] `src/data/services.ts` (3 pilar layanan & 4 paket layanan konsultansi).
-  - [ ] `src/data/portfolio.ts` (rekam jejak lintas sektor & studi kasus NDA-safe).
-- [ ] Bangun halaman **Beranda (`/`)**:
+- [x] Siapkan file data terstruktur:
+  - [x] `src/data/services.ts` (3 pilar layanan & 4 paket layanan konsultansi).
+  - [x] `src/data/portfolio.ts` (rekam jejak lintas sektor & studi kasus NDA-safe).
+- [x] Bangun halaman **Beranda (`/`)**:
   - [x] Hero Section (gaya modern & animasi halus ala `stodio.id`, 2 CTA utama). _(Dikerjakan di Fase 1.)_
-  - [ ] Corporate Metrics Bar (4 indikator kapabilitas).
-  - [ ] Grid 3 Pilar Layanan Utama.
-  - [ ] Blok *Mengapa Ideaprolog* (BJR, kepemimpinan Dr. Nandang Sutisna, nilai kejujuran & integritas tinggi).
-  - [ ] Highlight Portofolio & tombol Download Company Profile PDF.
-  - [ ] Banner CTA Penutup.
-- [ ] Bangun halaman **Tentang Kami (`/tentang-kami`)**: profil perusahaan, mandat komersial, nilai inti, metodologi kerja, profil Dr. Nandang Sutisna & tim ahli.
-- [ ] Bangun halaman **Layanan Konsultansi (`/layanan-konsultansi`)**: detail 4 paket layanan, tombol Download Company Profile PDF, dan CTA Minta Proposal (RFP) per layanan.
-- [ ] Bangun halaman **Portofolio & Klien (`/portofolio`)**: rekam jejak sektor strategis & ringkasan studi kasus.
+  - [x] Corporate Metrics Bar (4 indikator kapabilitas). _(Ditempatkan di blok Mengapa Ideaprolog; posisi setelah Hero diganti marquee klien sesuai arahan.)_
+  - [x] Grid 3 Pilar Layanan Utama.
+  - [x] Blok *Mengapa Ideaprolog* (BJR, kepemimpinan Dr. Nandang Sutisna, nilai kejujuran & integritas tinggi).
+  - [x] Highlight Portofolio & tombol Download Company Profile PDF.
+  - [x] Banner CTA Penutup.
+- [x] Bangun halaman **Tentang Kami (`/tentang-kami`)**: profil perusahaan, mandat komersial, nilai inti, metodologi kerja, profil Dr. Nandang Sutisna & tim ahli.
+- [x] Bangun halaman **Layanan Konsultansi (`/layanan-konsultansi`)**: detail 4 paket layanan, tombol Download Company Profile PDF, dan CTA Minta Proposal (RFP) per layanan.
+- [x] Bangun halaman **Portofolio & Klien (`/portofolio`)**: rekam jejak sektor strategis & ringkasan studi kasus. _(Studi kasus ditampilkan sebagai lingkup pendampingan per sektor; menunggu studi kasus yang disetujui klien.)_
 
 ---
 

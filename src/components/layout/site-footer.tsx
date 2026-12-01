@@ -11,7 +11,7 @@ const linkStyle =
 export function SiteFooter() {
   return (
     <footer className="bg-navy-950 text-sm text-navy-200">
-      <div className="mx-auto w-full max-w-7xl px-5 pt-16 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:px-8 lg:pt-20">
+      <div className="mx-auto w-full max-w-7xl px-5 pt-16 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:px-8 lg:pt-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Image src={site.logo.white} alt={site.name} width={264} height={72} className="h-10 w-auto" />

@@ -5,11 +5,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ButtonIcon, buttonStyles } from "@/components/ui/button";
-import { ArrowRightIcon, CloseIcon, MenuIcon, WhatsAppIcon } from "@/components/ui/icons";
-import { TrackedAnchor, TrackedLink } from "@/components/ui/tracked-link";
+import { ArrowRightIcon, CloseIcon, MenuIcon } from "@/components/ui/icons";
+import { TrackedLink } from "@/components/ui/tracked-link";
 import { headerCta, mainNav, site } from "@/data/site";
 import { cn } from "@/lib/cn";
-import { WHATSAPP_DISPLAY, whatsappUrl } from "@/lib/whatsapp";
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -201,18 +200,6 @@ export function SiteHeader() {
                 <ArrowRightIcon />
               </ButtonIcon>
             </TrackedLink>
-            <TrackedAnchor
-              href={whatsappUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={close}
-              event="click_whatsapp"
-              params={{ button_location: "header", page_path: "auto" }}
-              className={buttonStyles("ghost-dark", "lg", "w-full")}
-            >
-              <WhatsAppIcon className="size-4 text-[#25D366]" />
-              WhatsApp {WHATSAPP_DISPLAY}
-            </TrackedAnchor>
           </div>
         </nav>
       </div>

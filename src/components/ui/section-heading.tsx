@@ -4,6 +4,7 @@ import { cn } from "@/lib/cn";
 /** Judul seksi (h2) dengan deskripsi opsional. */
 export function SectionHeading({
   title,
+  id,
   description,
   align = "left",
   tone = "light",
@@ -11,6 +12,8 @@ export function SectionHeading({
   className,
 }: {
   title: ReactNode;
+  /** id judul, untuk `aria-labelledby` pada seksi. */
+  id?: string;
   description?: ReactNode;
   align?: "left" | "center";
   tone?: "light" | "dark";
@@ -21,6 +24,7 @@ export function SectionHeading({
   return (
     <div className={cn(align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl", className)}>
       <Tag
+        id={id}
         className={cn(
           "text-[clamp(1.875rem,1.2rem+2.2vw,3rem)] leading-[1.08] font-bold tracking-[-0.03em] text-balance",
           dark ? "text-white" : "text-navy-900",

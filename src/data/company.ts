@@ -313,7 +313,7 @@ export const team: TeamMember[] = [
   },
   {
     slug: "agung-dwijosasongko",
-    name: "Agung Dwijosasongko, S.T., CDMS",
+    name: "Agung Dwijosasongko, S.T., CPM",
     role: "Manajer Pelatihan dan Sertifikasi",
     location: "Kota Bogor, Indonesia",
     photo: "/images/team/agung-dwijosasongko.png",
@@ -397,8 +397,3 @@ export const activities: Activity[] = [
   },
 ];
 
-export const navigation = [
-  { href: "/", label: "Beranda" },
-  { href: "/tentang-kami", label: "Tentang Kami" },
-  { href: "/tim-kami", label: "Tim Kami" },
-] as const;

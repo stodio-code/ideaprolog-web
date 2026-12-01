@@ -18,11 +18,22 @@ const nextConfig: NextConfig = {
       "/profil-pietra-azwar": "pietra-azwar",
       "/profil-ibrahim-trihaji": "ibrahim-trihaji",
     };
+    // Profil yang tidak lagi tampil di Profil Perusahaan 2026 diarahkan ke bagian tim.
+    const onPage = new Set([
+      "nandang-sutisna",
+      "mirza-silatama",
+      "noki-mulyanto-amin",
+      "erwin-syahroni",
+      "saepul-rizal",
+      "agung-dwijosasongko",
+      "ibrahim-trihaji",
+    ]);
     return [
-      { source: "/timkami", destination: "/tim-kami", permanent: true },
+      { source: "/timkami", destination: "/tentang-kami#tim", permanent: true },
+      { source: "/tim-kami", destination: "/tentang-kami#tim", permanent: true },
       ...Object.entries(oldProfiles).map(([source, slug]) => ({
         source,
-        destination: `/tim-kami#${slug}`,
+        destination: `/tentang-kami#${onPage.has(slug) ? slug : "tim"}`,
         permanent: true,
       })),
     ];

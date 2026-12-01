@@ -20,7 +20,7 @@ export type AnalyticsEvents = {
   generate_lead_rfp: { service_category: string; organization_type: string };
   generate_lead_training: { program_name: string; training_format: string; participant_count: number };
   click_whatsapp: {
-    button_location: "floating" | "contact_page" | "form_success" | "training_card" | "header" | "footer";
+    button_location: "contact_page" | "footer" | "form_success";
     page_path: string;
   };
 };

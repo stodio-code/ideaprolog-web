@@ -15,7 +15,7 @@ export const clients: Client[] = [
   { name: "PT Pertamina Gas", logo: "/images/klien/pertamina-gas.png", width: 630, height: 120 },
   { name: "PT Kereta Api Indonesia (Persero)", logo: "/images/klien/kereta-api-indonesia.png", width: 186, height: 120 },
   { name: "PAM Jaya", logo: "/images/klien/pam-jaya.png", width: 184, height: 120 },
-  { name: "PT Angkasa Pura II", logo: "/images/klien/angkasa-pura-ii.png", width: 354, height: 120 },
+  { name: "PT Angkasa Pura Aviasi", logo: "/images/klien/angkasa-pura-ii.png", width: 354, height: 120 },
   { name: "Perumda Pasar Jaya", logo: "/images/klien/pasar-jaya.png", width: 218, height: 120 },
   { name: "PT Astra International Tbk", logo: "/images/klien/astra-international.png", width: 340, height: 120 },
   { name: "Bank Aceh Syariah", logo: "/images/klien/bank-aceh-syariah.png", width: 816, height: 120 },

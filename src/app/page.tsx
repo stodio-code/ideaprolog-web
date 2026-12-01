@@ -1,89 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ActivityGallery, Container, CtaBand, ExternalArrow, SectionHeading } from "@/components/ui";
-import { businessUnits, company, contact, team } from "@/data/company";
+import { ActivityGallery, Container, CtaBand, ExternalArrow, SectionHeading } from "@/components/legacy-ui";
+import { businessUnits, company, team } from "@/data/company";
+import { ClientMarquee } from "@/components/home/client-marquee";
+import { HomeHero } from "@/components/home/home-hero";
 
 const leaders = team.filter((m) => m.isLeadership);
-
-const stats = [
-  { value: String(company.foundedYear), label: "Tahun berdiri" },
-  { value: String(businessUnits.length), label: "Unit bisnis" },
-  { value: `${team.length}`, label: "Tenaga ahli inti" },
-  { value: "BUMN/BUMD", label: "Fokus layanan" },
-];
 
 export default function HomePage() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-brand-50 to-white">
-        <div
-          aria-hidden
-          className="absolute -right-40 -top-40 size-[36rem] rounded-full bg-brand-100/70 blur-3xl"
-        />
-        <Container className="relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:py-28">
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-brand-700 shadow-sm ring-1 ring-brand-100">
-              <span className="size-2 rounded-full bg-brand-500" />
-              {company.tagline}
-            </p>
-            <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-navy-950 text-balance sm:text-5xl lg:text-6xl">
-              {company.hero.title}
-            </h1>
-            <p className="mt-6 text-lg leading-relaxed text-slate-700 text-pretty">{company.hero.lead}</p>
-            <p className="mt-4 text-lg leading-relaxed text-slate-600 text-pretty">{company.hero.body}</p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <a
-                href={contact.contactUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-7 py-3.5 font-semibold text-white shadow-lg shadow-brand-600/25 transition hover:bg-brand-700"
-              >
-                Konsultasi Sekarang
-                <ExternalArrow />
-              </a>
-              <a
-                href="#unit-bisnis"
-                className="inline-flex items-center rounded-full px-7 py-3.5 font-semibold text-navy-950 ring-1 ring-slate-300 transition hover:bg-white hover:ring-slate-400"
-              >
-                Lihat Unit Bisnis
-              </a>
-            </div>
-          </div>
+      <HomeHero />
 
-          <div className="relative">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-2xl shadow-navy-950/20">
-              <Image
-                src="/images/kegiatan/pelatihan-pengadaan.jpg"
-                alt="Dr. Ir. Nandang Sutisna memaparkan materi pengadaan barang/jasa"
-                fill
-                preload
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-6 left-4 flex items-center gap-3 rounded-2xl bg-white p-4 shadow-xl ring-1 ring-slate-100 sm:left-8">
-              <Image src={company.logo.icon} alt="" width={48} height={48} className="size-12" />
-              <div>
-                <p className="text-sm font-bold text-navy-950">Spesialis pengadaan</p>
-                <p className="text-xs text-slate-500">Regulasi, SOP &amp; e-Procurement</p>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <ClientMarquee />
 
-      {/* Stats */}
-      <section className="border-y border-slate-100 bg-white">
-        <Container className="grid grid-cols-2 gap-8 py-12 lg:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.label} className="text-center">
-              <p className="text-3xl font-extrabold text-brand-600 sm:text-4xl">{s.value}</p>
-              <p className="mt-1 text-sm font-medium text-slate-500">{s.label}</p>
-            </div>
-          ))}
-        </Container>
-      </section>
+      {/* Konten Beranda lama — dibangun ulang di Fase 2 (Hari 2). */}
 
       {/* Unit bisnis */}
       <section id="unit-bisnis" className="scroll-mt-24 py-20 sm:py-28">

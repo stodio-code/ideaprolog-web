@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Skill agen pihak ketiga (disalin apa adanya dari upstream), bukan kode situs.
+    ".claude/**",
+    ".agents/**",
   ]),
 ]);
 

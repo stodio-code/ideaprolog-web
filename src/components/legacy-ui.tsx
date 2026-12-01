@@ -34,7 +34,7 @@ export function PageHero({ eyebrow, title, description }: { eyebrow: string; tit
         aria-hidden
         className="absolute inset-0 bg-[radial-gradient(60%_80%_at_85%_0%,rgba(59,110,245,0.45),transparent_70%)]"
       />
-      <Container className="relative py-20 sm:py-24">
+      <Container className="relative pt-36 pb-20 sm:pt-40 sm:pb-24">
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand-300">{eyebrow}</p>
         <h1 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight text-white text-balance sm:text-5xl">{title}</h1>
         {description && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300 text-pretty">{description}</p>}

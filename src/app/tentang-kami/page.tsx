@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Container, CtaBand, PageHero, SectionHeading } from "@/components/ui";
+import { Container, CtaBand, PageHero, SectionHeading } from "@/components/legacy-ui";
 import { companies, company, history } from "@/data/company";
 
 export const metadata: Metadata = {

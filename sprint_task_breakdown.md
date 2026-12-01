@@ -62,7 +62,7 @@
 ---
 
 ## Hari 5 — Review Klien & Final Approval
-- [ ] Kirim link staging Vercel ke **Ibrahim** untuk review menyeluruh.
+- [x] Kirim link staging Vercel ke **Ibrahim** untuk review menyeluruh. _(https://ideaprolog-8s03r2wkj-stodiomasadepan-3984s-projects.vercel.app — perlu login Vercel.)_
 - [ ] Eksekusi revisi minor dari hasil review.
 - [ ] Presentasi/review final bersama **Dr. Ir. Nandang Sutisna, S.H., M.B.A.** untuk *Final Approval*.
 

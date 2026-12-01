@@ -45,3 +45,4 @@ next-env.d.ts
 
 # playwright-cli snapshots and artifacts
 /.playwright-cli/
+!.env.example

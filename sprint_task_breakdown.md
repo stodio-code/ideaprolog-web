@@ -37,17 +37,17 @@
 ---
 
 ## Hari 3 — Idea Training Center & Halaman Hubungi Kami (Konversi)
-- [ ] Siapkan data katalog pelatihan di `src/data/trainings.ts` (4 kelas unggulan lengkap dengan topik, format, metode, jadwal, dan path file PDF silabus).
-- [ ] Bangun halaman **Idea Training Center (`/training-center`)**:
-  - [ ] Komponen `TrainingFilter` interaktif (Topik, Format: Public/In-House/Sertifikasi, Metode: Online/Offline) + tombol Reset Filter + event `training_filter_used`.
-  - [ ] Komponen `TrainingCard` dengan tombol **Download Silabus (PDF)** (`file_download_pdf`) dan **Daftar / Minta Jadwal In-House** (`training_card_cta_click`) yang mengarah ke `/hubungi-kami?tab=training&program=<slug>`.
-  - [ ] *Empty state* ramah dengan CTA langsung ke permintaan *In-House Training*.
-- [ ] Bangun halaman **Hubungi Kami (`/hubungi-kami`)**:
-  - [ ] Tab switcher antara **Form Permintaan Proposal (RFP)** dan **Form Pendaftaran / Jadwal Training**.
-  - [ ] Dukungan *auto-fill* query URL (`?tab=training&program=...` atau `?tab=rfp&service=...`).
-  - [ ] Validasi field + proteksi spam *honeypot*.
-- [ ] Bangun API Route `src/app/api/contact/route.ts` untuk pengiriman email ke `ideaprolog@gmail.com`.
-- [ ] Implementasikan state sukses form dengan tombol **"Lanjutkan Konfirmasi via WhatsApp"** (`628111185577`) + penembakan event `generate_lead_rfp`, `generate_lead_training`, dan `click_whatsapp`.
+- [x] Siapkan data katalog pelatihan di `src/data/trainings.ts` (4 kelas unggulan lengkap dengan topik, format, metode, jadwal, dan path file PDF silabus). _(Jadwal masih contoh/placeholder; PDF silabus belum tersedia.)_
+- [x] Bangun halaman **Idea Training Center (`/training-center`)**:
+  - [x] Komponen `TrainingFilter` interaktif (Topik, Format: Public/In-House/Sertifikasi, Metode: Online/Offline) + tombol Reset Filter + event `training_filter_used`.
+  - [x] Komponen `TrainingCard` dengan tombol **Download Silabus (PDF)** (`file_download_pdf`) dan **Daftar / Minta Jadwal In-House** (`training_card_cta_click`) yang mengarah ke `/hubungi-kami?tab=training&program=<slug>`.
+  - [x] *Empty state* ramah dengan CTA langsung ke permintaan *In-House Training*.
+- [x] Bangun halaman **Hubungi Kami (`/hubungi-kami`)**:
+  - [x] Tab switcher antara **Form Permintaan Proposal (RFP)** dan **Form Pendaftaran / Jadwal Training**.
+  - [x] Dukungan *auto-fill* query URL (`?tab=training&program=...` atau `?tab=rfp&service=...`).
+  - [x] Validasi field + proteksi spam *honeypot*.
+- [x] Bangun API Route `src/app/api/contact/route.ts` untuk pengiriman email ke `ideaprolog@gmail.com`. _(Via Gmail SMTP/nodemailer; aktif setelah `GMAIL_USER` & `GMAIL_APP_PASSWORD` diisi.)_
+- [x] Implementasikan state sukses form dengan tombol **"Lanjutkan Konfirmasi via WhatsApp"** (`628111185577`) + penembakan event `generate_lead_rfp`, `generate_lead_training`, dan `click_whatsapp`.
 
 ---
 

@@ -14,14 +14,14 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 const sizes: Record<ButtonSize, string> = {
-  md: "min-h-11 px-5 text-sm",
-  lg: "min-h-12 px-6 text-[0.9375rem]",
+  md: "min-h-11 px-5 py-2 text-sm",
+  lg: "min-h-12 px-6 py-2.5 text-[0.9375rem]",
 };
 
 /** Kelas tombol yang dipakai bersama oleh <Button>, <ButtonLink>, dan tautan khusus. */
 export function buttonStyles(variant: ButtonVariant = "primary", size: ButtonSize = "md", className?: string) {
   return cn(
-    "group/button inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap",
+    "group/button inline-flex items-center justify-center gap-2 rounded-full text-center font-semibold sm:whitespace-nowrap",
     "transition-[background-color,box-shadow,color,transform] duration-200 ease-out",
     "hover:-translate-y-px active:translate-y-0 active:scale-[0.98]",
     "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-teal-500",

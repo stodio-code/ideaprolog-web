@@ -2,10 +2,12 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-export type ButtonVariant = "primary" | "accent" | "secondary" | "light" | "ghost-dark";
+export type ButtonVariant = "cta" | "primary" | "accent" | "secondary" | "light" | "ghost-dark";
 export type ButtonSize = "md" | "lg";
 
 const variants: Record<ButtonVariant, string> = {
+  /** Satu-satunya tombol oranye: hanya untuk aksi konversi utama (proposal, daftar, kirim form). */
+  cta: "bg-cta text-navy-900 shadow-[0_6px_20px_-6px_rgba(249,115,22,0.55)] hover:bg-cta-hover hover:shadow-[0_10px_28px_-6px_rgba(249,115,22,0.7)] active:bg-cta-press",
   primary: "bg-navy-900 text-white hover:bg-navy-800 shadow-[0_1px_0_rgba(255,255,255,0.08)_inset]",
   accent: "bg-teal-600 text-white hover:bg-teal-700",
   secondary: "bg-white text-navy-900 ring-1 ring-inset ring-slate-300 hover:ring-navy-300 hover:bg-surface-muted",

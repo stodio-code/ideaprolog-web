@@ -28,7 +28,7 @@ export function ClosingCta({
             <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-pretty text-navy-200">{lead}</p>
           </div>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row lg:mt-0 lg:shrink-0 lg:flex-col">
-            <ButtonLink href="/hubungi-kami?tab=rfp" variant="light" size="lg">
+            <ButtonLink href="/hubungi-kami?tab=rfp" variant="cta" size="lg">
               Minta Proposal
               <ButtonIcon>
                 <ArrowRightIcon />

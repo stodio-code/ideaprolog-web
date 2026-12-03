@@ -26,7 +26,7 @@ export default function LayananKonsultansiPage() {
         lead="Pilih layanan yang paling sesuai dengan tantangan organisasi Anda. Setiap layanan dapat dijalankan terpisah atau digabungkan dalam satu penugasan."
       >
         <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/hubungi-kami?tab=rfp" variant="light" size="lg">
+          <ButtonLink href="/hubungi-kami?tab=rfp" variant="cta" size="lg">
             Minta Proposal
             <ButtonIcon>
               <ArrowRightIcon />
@@ -76,7 +76,7 @@ export default function LayananKonsultansiPage() {
                   <p className="mt-1 leading-relaxed text-ink">{s.problem}</p>
                 </div>
                 <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-                  <ButtonLink href={`/hubungi-kami?tab=rfp&service=${s.slug}`} variant="primary" size="lg">
+                  <ButtonLink href={`/hubungi-kami?tab=rfp&service=${s.slug}`} variant="cta" size="lg">
                     Minta Proposal Layanan Ini
                     <ButtonIcon>
                       <ArrowRightIcon />

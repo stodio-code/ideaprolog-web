@@ -132,7 +132,7 @@ export function SiteHeader() {
               href={headerCta.href}
               event="cta_header_click"
               params={{ cta_label: headerCta.label, page_path: "auto" }}
-              className={buttonStyles(solid ? "primary" : "light", "md")}
+              className={buttonStyles("cta", "md")}
             >
               <span className="2xl:hidden">{headerCta.shortLabel}</span>
               <span className="hidden 2xl:inline">{headerCta.label}</span>
@@ -193,7 +193,7 @@ export function SiteHeader() {
               onClick={close}
               event="cta_header_click"
               params={{ cta_label: headerCta.label, page_path: "auto" }}
-              className={buttonStyles("light", "lg", "w-full")}
+              className={buttonStyles("cta", "lg", "w-full")}
             >
               {headerCta.label}
               <ButtonIcon>

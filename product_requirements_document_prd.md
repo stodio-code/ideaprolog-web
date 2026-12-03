@@ -135,6 +135,7 @@ Setiap fitur yang berhubungan dengan interaksi dan konversi **wajib** memanggil 
 * **Palet Warna:**
   * Primary: `#0F2342` (Biru Dongker Tua)
   * Accent: `#0D6E6E` (Hijau Toska / Teal Profesional)
+  * CTA: `#F97316` (Oranye Aksi) dengan teks `#0F2342` (kontras 5,59:1, lolos WCAG AA). Khusus tombol konversi utama (Minta Penawaran/Proposal, Minta In-House Training, Kirim Form), maksimal satu tombol oranye per layar; hover `#FB923C`. Teks putih di atas oranye tidak dipakai karena gagal kontras.
   * Background/Surface: `#FFFFFF`, `#F8FAFC`, `#F1F5F9`
   * Text: `#0F172A` (utama), `#475569` (sekunder)
 * **Tipografi:** `Plus Jakarta Sans` atau `Inter` via `next/font/google`.

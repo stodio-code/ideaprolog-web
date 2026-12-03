@@ -337,10 +337,10 @@ function LeadForm({ kind, prefill }: { kind: ContactKind; prefill: Prefill }) {
         <p className="text-sm text-ink-muted">
           <span aria-hidden className="text-red-700">*</span> wajib diisi
         </p>
-        <button type="submit" disabled={submitting} className={buttonStyles("primary", "lg")}>
+        <button type="submit" disabled={submitting} className={buttonStyles("cta", "lg")}>
           {submitting ? (
             <>
-              <span aria-hidden className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+              <span aria-hidden className="size-4 animate-spin rounded-full border-2 border-navy-900/25 border-t-navy-900" />
               Mengirim…
             </>
           ) : (

@@ -8,6 +8,7 @@
  * Design tokens PT Ideaprolog Indonesia (PRD §7).
  * Primary  #0F2342  Biru Dongker Tua  → navy-*
  * Accent   #0D6E6E  Teal Profesional  → teal-*
+ * CTA      #F97316  Oranye Aksi       → cta (hanya tombol konversi utama)
  * Surface  #FFFFFF / #F8FAFC / #F1F5F9
  * Text     #0F172A (utama) / #475569 (sekunder)
  */
@@ -34,6 +35,11 @@
   --color-teal-700: #0b5c5d;
   --color-teal-800: #0b4a4b;
   --color-teal-900: #0b3d3e;
+
+  /* CTA: oranye khusus tombol konversi utama, teks selalu navy (kontras 5,59:1). */
+  --color-cta: #f97316;
+  --color-cta-hover: #fb923c;
+  --color-cta-press: #fdba74;
 
   --color-surface: #ffffff;
   --color-surface-muted: #f8fafc;

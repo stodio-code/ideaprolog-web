@@ -2,16 +2,14 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-export type ButtonVariant = "cta" | "primary" | "accent" | "secondary" | "light" | "ghost-dark";
+export type ButtonVariant = "primary" | "accent" | "secondary" | "light" | "ghost-dark";
 export type ButtonSize = "md" | "lg";
 
 const variants: Record<ButtonVariant, string> = {
-  /** Satu-satunya tombol oranye: hanya untuk aksi konversi utama (proposal, daftar, kirim form). */
-  cta: "bg-cta text-navy-900 shadow-[0_6px_20px_-6px_rgba(249,115,22,0.55)] hover:bg-cta-hover hover:shadow-[0_10px_28px_-6px_rgba(249,115,22,0.7)] active:bg-cta-press",
   primary: "bg-navy-900 text-white hover:bg-navy-800 shadow-[0_1px_0_rgba(255,255,255,0.08)_inset]",
   accent: "bg-teal-600 text-white hover:bg-teal-700",
   secondary: "bg-white text-navy-900 ring-1 ring-inset ring-slate-300 hover:ring-navy-300 hover:bg-surface-muted",
-  light: "bg-white text-navy-900 hover:bg-teal-50",
+  light: "bg-white text-navy-900 hover:bg-teal-50 [--cta-shine:rgb(13_110_110/0.22)]",
   "ghost-dark": "bg-white/8 text-white ring-1 ring-inset ring-white/15 hover:bg-white/14 hover:ring-white/25",
 };
 
@@ -19,6 +17,12 @@ const sizes: Record<ButtonSize, string> = {
   md: "min-h-11 px-5 py-2 text-sm",
   lg: "min-h-12 px-6 py-2.5 text-[0.9375rem]",
 };
+
+/**
+ * Isyarat perhatian untuk tombol konversi utama (proposal, kirim form, in-house training):
+ * kilau melintas tiap 6 detik. Tambahkan lewat className. Lihat .cta-attn di globals.css.
+ */
+export const ctaAttention = "cta-attn";
 
 /** Kelas tombol yang dipakai bersama oleh <Button>, <ButtonLink>, dan tautan khusus. */
 export function buttonStyles(variant: ButtonVariant = "primary", size: ButtonSize = "md", className?: string) {

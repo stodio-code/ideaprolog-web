@@ -8,7 +8,6 @@
  * Design tokens PT Ideaprolog Indonesia (PRD §7).
  * Primary  #0F2342  Biru Dongker Tua  → navy-*
  * Accent   #0D6E6E  Teal Profesional  → teal-*
- * CTA      #F97316  Oranye Aksi       → cta (hanya tombol konversi utama)
  * Surface  #FFFFFF / #F8FAFC / #F1F5F9
  * Text     #0F172A (utama) / #475569 (sekunder)
  */
@@ -35,11 +34,6 @@
   --color-teal-700: #0b5c5d;
   --color-teal-800: #0b4a4b;
   --color-teal-900: #0b3d3e;
-
-  /* CTA: oranye khusus tombol konversi utama, teks selalu navy (kontras 5,59:1). */
-  --color-cta: #f97316;
-  --color-cta-hover: #fb923c;
-  --color-cta-press: #fdba74;
 
   --color-surface: #ffffff;
   --color-surface-muted: #f8fafc;
@@ -138,6 +132,65 @@ body {
     animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
+  }
+}
+
+/*
+ * Isyarat perhatian tombol konversi utama (kelas .cta-attn, lihat ctaAttention di src/components/ui/button.tsx).
+ * Kilau cahaya melintas tiap 6 detik; jeda panjang
+ * membuatnya terasa hidup tanpa mengganggu. Berhenti saat hover agar tidak berebut dengan
+ * efek hover, dan mati total dengan prefers-reduced-motion.
+ */
+.cta-attn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.cta-attn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* --cta-shine diatur per variant tombol agar kilau tetap terlihat di tombol putih maupun navy. */
+  background: linear-gradient(105deg, transparent 30%, var(--cta-shine, rgb(255 255 255 / 0.35)) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: cta-shine 6s cubic-bezier(0.4, 0, 0.2, 1) 1.2s infinite;
+}
+.cta-attn:hover::after {
+  animation-play-state: paused;
+}
+
+/* Cincin denyut: hanya untuk CTA header, 3 kali setelah halaman dibuka lalu diam. */
+.cta-pulse {
+  animation: cta-pulse 1.8s ease-out 1.5s 3;
+}
+
+@keyframes cta-shine {
+  0% {
+    transform: translateX(-120%);
+  }
+  18%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+@keyframes cta-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(75 180 173 / 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgb(75 180 173 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-attn::after,
+  .cta-pulse {
+    animation: none !important;
+  }
+  .cta-attn::after {
+    display: none;
   }
 }
 

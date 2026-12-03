@@ -1,7 +1,7 @@
 "use client";
 
 import { type FormEvent, type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
-import { ButtonIcon, buttonStyles } from "@/components/ui/button";
+import { ButtonIcon, buttonStyles, ctaAttention } from "@/components/ui/button";
 import { ArrowRightIcon, CheckIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { TrackedAnchor } from "@/components/ui/tracked-link";
 import { formatOptions } from "@/data/trainings";
@@ -337,10 +337,10 @@ function LeadForm({ kind, prefill }: { kind: ContactKind; prefill: Prefill }) {
         <p className="text-sm text-ink-muted">
           <span aria-hidden className="text-red-700">*</span> wajib diisi
         </p>
-        <button type="submit" disabled={submitting} className={buttonStyles("cta", "lg")}>
+        <button type="submit" disabled={submitting} className={buttonStyles("primary", "lg", ctaAttention)}>
           {submitting ? (
             <>
-              <span aria-hidden className="size-4 animate-spin rounded-full border-2 border-navy-900/25 border-t-navy-900" />
+              <span aria-hidden className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
               Mengirim…
             </>
           ) : (

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { ButtonIcon, buttonStyles } from "@/components/ui/button";
+import { ButtonIcon, buttonStyles, ctaAttention } from "@/components/ui/button";
 import { ArrowRightIcon, CheckIcon } from "@/components/ui/icons";
 import { PdfDownloadLink } from "@/components/ui/pdf-download-link";
 import { TrackedLink } from "@/components/ui/tracked-link";
@@ -170,7 +170,7 @@ export function TrainingCatalog({
               href={`/hubungi-kami?tab=training&format=in-house${filters.topic ? `&program=${trainingPrograms.find((p) => p.topic === filters.topic)?.slug ?? ""}` : ""}`}
               event="training_card_cta_click"
               params={{ program_name: "Permintaan in-house (empty state)", program_format: "in-house" }}
-              className={buttonStyles("cta", "lg")}
+              className={buttonStyles("primary", "lg", ctaAttention)}
             >
               Minta In-House Training
               <ButtonIcon>

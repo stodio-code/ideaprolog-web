@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ButtonIcon, buttonStyles } from "@/components/ui/button";
+import { ButtonIcon, buttonStyles, ctaAttention } from "@/components/ui/button";
 import { ArrowRightIcon, CloseIcon, MenuIcon } from "@/components/ui/icons";
 import { TrackedLink } from "@/components/ui/tracked-link";
 import { headerCta, mainNav, site } from "@/data/site";
@@ -132,7 +132,7 @@ export function SiteHeader() {
               href={headerCta.href}
               event="cta_header_click"
               params={{ cta_label: headerCta.label, page_path: "auto" }}
-              className={buttonStyles("cta", "md")}
+              className={buttonStyles(solid ? "primary" : "light", "md", `${ctaAttention} cta-pulse`)}
             >
               <span className="2xl:hidden">{headerCta.shortLabel}</span>
               <span className="hidden 2xl:inline">{headerCta.label}</span>
@@ -193,7 +193,7 @@ export function SiteHeader() {
               onClick={close}
               event="cta_header_click"
               params={{ cta_label: headerCta.label, page_path: "auto" }}
-              className={buttonStyles("cta", "lg", "w-full")}
+              className={buttonStyles("light", "lg", `w-full ${ctaAttention}`)}
             >
               {headerCta.label}
               <ButtonIcon>

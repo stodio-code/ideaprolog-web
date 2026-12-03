@@ -28,9 +28,6 @@ export default function LayananKonsultansiPage() {
         <div className="flex flex-col gap-3 sm:flex-row">
           <ButtonLink href="/hubungi-kami?tab=rfp" variant="light" size="lg" className={ctaAttention}>
             Minta Proposal
-            <ButtonIcon>
-              <ArrowRightIcon />
-            </ButtonIcon>
           </ButtonLink>
           <PdfDownloadButton {...documents.companyProfile} category="company_profile" variant="ghost-dark" size="lg" />
         </div>
@@ -78,9 +75,6 @@ export default function LayananKonsultansiPage() {
                 <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
                   <ButtonLink href={`/hubungi-kami?tab=rfp&service=${s.slug}`} variant="primary" size="lg" className={ctaAttention}>
                     Minta Proposal Layanan Ini
-                    <ButtonIcon>
-                      <ArrowRightIcon />
-                    </ButtonIcon>
                   </ButtonLink>
                   {s.synergy && (
                     <a

@@ -1,8 +1,8 @@
 "use client";
 
 import { type FormEvent, type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
-import { ButtonIcon, buttonStyles, ctaAttention } from "@/components/ui/button";
-import { ArrowRightIcon, CheckIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { buttonStyles, ctaAttention } from "@/components/ui/button";
+import { CheckIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { TrackedAnchor } from "@/components/ui/tracked-link";
 import { formatOptions } from "@/data/trainings";
 import { trackEvent } from "@/lib/analytics";
@@ -346,9 +346,6 @@ function LeadForm({ kind, prefill }: { kind: ContactKind; prefill: Prefill }) {
           ) : (
             <>
               {kind === "rfp" ? "Kirim Permintaan Proposal" : "Kirim Pendaftaran"}
-              <ButtonIcon>
-                <ArrowRightIcon />
-              </ButtonIcon>
             </>
           )}
         </button>

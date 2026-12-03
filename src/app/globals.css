@@ -137,59 +137,114 @@ body {
 
 /*
  * Isyarat perhatian tombol konversi utama (kelas .cta-attn, lihat ctaAttention di src/components/ui/button.tsx).
- * Kilau cahaya melintas tiap 6 detik; jeda panjang
- * membuatnya terasa hidup tanpa mengganggu. Berhenti saat hover agar tidak berebut dengan
- * efek hover, dan mati total dengan prefers-reduced-motion.
+ * Satu siklus tiap 5 detik: tombol berpendar tosca, kilau kaca menyapu dari kiri ke kanan,
+ * lalu bintang kecil berkelip di sudut kanan. Jeda panjang membuatnya terasa hidup tanpa
+ * mengganggu. Berhenti saat hover dan mati total dengan prefers-reduced-motion.
+ * Warna diatur per variant lewat --cta-shine / --cta-spark (lihat variant "light").
  */
 .cta-attn {
+  --cta-glow: rgb(75 180 173 / 0.55);
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  animation: cta-glow 5s ease-in-out 1s infinite;
 }
+/* Kilau kaca: inti terang tipis dengan sayap lembut, sedikit miring. */
 .cta-attn::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  /* --cta-shine diatur per variant tombol agar kilau tetap terlihat di tombol putih maupun navy. */
-  background: linear-gradient(105deg, transparent 30%, var(--cta-shine, rgb(255 255 255 / 0.35)) 50%, transparent 70%);
-  transform: translateX(-120%);
-  animation: cta-shine 6s cubic-bezier(0.4, 0, 0.2, 1) 1.2s infinite;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    color-mix(in srgb, var(--cta-shine, rgb(255 255 255 / 0.6)) 35%, transparent) 42%,
+    var(--cta-shine, rgb(255 255 255 / 0.6)) 50%,
+    color-mix(in srgb, var(--cta-shine, rgb(255 255 255 / 0.6)) 35%, transparent) 58%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  animation: cta-shine 5s cubic-bezier(0.4, 0, 0.6, 1) 1s infinite;
 }
-.cta-attn:hover::after {
+/* Bintang kecil yang berkelip saat kilau keluar dari tombol. */
+.cta-attn::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 11px;
+  z-index: 1;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  background: var(--cta-spark, #fff);
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  opacity: 0;
+  animation: cta-spark 5s ease-out 1s infinite;
+}
+.cta-attn:hover,
+.cta-attn:hover::after,
+.cta-attn:hover::before {
   animation-play-state: paused;
 }
 
-/* Cincin denyut: hanya untuk CTA header, 3 kali setelah halaman dibuka lalu diam. */
-.cta-pulse {
-  animation: cta-pulse 1.8s ease-out 1.5s 3;
+/* CTA header: cincin tosca berdenyut 3 kali setelah halaman dibuka, lalu diam. */
+.cta-attn.cta-pulse {
+  animation:
+    cta-glow 5s ease-in-out 1s infinite,
+    cta-ring 1.8s ease-out 1.5s 3;
 }
 
-@keyframes cta-shine {
-  0% {
-    transform: translateX(-120%);
-  }
-  18%,
-  100% {
-    transform: translateX(120%);
+@keyframes cta-glow {
+  12% {
+    box-shadow:
+      0 0 0 1px var(--cta-glow),
+      0 8px 30px -4px var(--cta-glow);
   }
 }
-@keyframes cta-pulse {
+@keyframes cta-shine {
   0% {
-    box-shadow: 0 0 0 0 rgb(75 180 173 / 0.6);
+    transform: translateX(-100%);
+  }
+  24%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+@keyframes cta-spark {
+  0%,
+  19% {
+    opacity: 0;
+    transform: scale(0) rotate(-45deg);
+  }
+  24% {
+    opacity: 1;
+    transform: scale(1.1) rotate(0deg);
+  }
+  31%,
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(45deg);
+  }
+}
+@keyframes cta-ring {
+  0% {
+    outline: 2px solid rgb(75 180 173 / 0.7);
+    outline-offset: 0;
   }
   100% {
-    box-shadow: 0 0 0 14px rgb(75 180 173 / 0);
+    outline: 2px solid rgb(75 180 173 / 0);
+    outline-offset: 12px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cta-attn::after,
-  .cta-pulse {
+  .cta-attn,
+  .cta-attn.cta-pulse {
     animation: none !important;
   }
-  .cta-attn::after {
+  .cta-attn::after,
+  .cta-attn::before {
     display: none;
   }
 }

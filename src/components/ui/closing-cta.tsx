@@ -1,6 +1,5 @@
-import { ButtonIcon, ButtonLink, ctaAttention } from "./button";
+import { ButtonLink, ctaAttention } from "./button";
 import { Container } from "./container";
-import { ArrowRightIcon } from "./icons";
 
 /** CTA penutup halaman (PRD Beranda blok 6, dipakai ulang di halaman lain). */
 export function ClosingCta({
@@ -30,9 +29,6 @@ export function ClosingCta({
           <div className="mt-10 flex flex-col gap-3 sm:flex-row lg:mt-0 lg:shrink-0 lg:flex-col">
             <ButtonLink href="/hubungi-kami?tab=rfp" variant="light" size="lg" className={ctaAttention}>
               Minta Proposal
-              <ButtonIcon>
-                <ArrowRightIcon />
-              </ButtonIcon>
             </ButtonLink>
             <ButtonLink href="/hubungi-kami?tab=training" variant="ghost-dark" size="lg">
               Jadwalkan In-House Training

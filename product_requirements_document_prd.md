@@ -135,7 +135,7 @@ Setiap fitur yang berhubungan dengan interaksi dan konversi **wajib** memanggil 
 * **Palet Warna:**
   * Primary: `#0F2342` (Biru Dongker Tua)
   * Accent: `#0D6E6E` (Hijau Toska / Teal Profesional)
-  * CTA: tombol konversi utama (Minta Penawaran/Proposal, Minta In-House Training, Kirim Form) memakai warna tombol standar (navy atau putih) ditambah isyarat gerak: kilau cahaya melintas tiap 6 detik (tanpa ikon tambahan); CTA header berdenyut (cincin teal) 3 kali saat halaman dibuka. Semua gerak mati dengan prefers-reduced-motion.
+  * CTA: tombol konversi utama (Minta Penawaran/Proposal, Minta In-House Training, Kirim Form) memakai warna tombol standar (navy atau putih) ditambah isyarat gerak tiap 5 detik: tombol berpendar tosca, kilau kaca menyapu kiri ke kanan, lalu bintang kecil berkelip di sudut; tanpa ikon panah. CTA header juga berdenyut (cincin tosca) 3 kali saat halaman dibuka. Semua gerak mati dengan prefers-reduced-motion.
   * Background/Surface: `#FFFFFF`, `#F8FAFC`, `#F1F5F9`
   * Text: `#0F172A` (utama), `#475569` (sekunder)
 * **Tipografi:** `Plus Jakarta Sans` atau `Inter` via `next/font/google`.

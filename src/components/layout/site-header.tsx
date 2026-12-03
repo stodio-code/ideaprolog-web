@@ -4,8 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ButtonIcon, buttonStyles, ctaAttention } from "@/components/ui/button";
-import { ArrowRightIcon, CloseIcon, MenuIcon } from "@/components/ui/icons";
+import { buttonStyles, ctaAttention } from "@/components/ui/button";
+import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 import { TrackedLink } from "@/components/ui/tracked-link";
 import { headerCta, mainNav, site } from "@/data/site";
 import { cn } from "@/lib/cn";
@@ -196,9 +196,6 @@ export function SiteHeader() {
               className={buttonStyles("light", "lg", `w-full ${ctaAttention}`)}
             >
               {headerCta.label}
-              <ButtonIcon>
-                <ArrowRightIcon />
-              </ButtonIcon>
             </TrackedLink>
           </div>
         </nav>

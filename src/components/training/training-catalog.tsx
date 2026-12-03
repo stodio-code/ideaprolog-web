@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo } from "react";
-import { ButtonIcon, buttonStyles, ctaAttention } from "@/components/ui/button";
-import { ArrowRightIcon, CheckIcon } from "@/components/ui/icons";
+import { buttonStyles, ctaAttention } from "@/components/ui/button";
+import { CheckIcon } from "@/components/ui/icons";
 import { PdfDownloadLink } from "@/components/ui/pdf-download-link";
 import { TrackedLink } from "@/components/ui/tracked-link";
 import {
@@ -173,9 +173,6 @@ export function TrainingCatalog({
               className={buttonStyles("primary", "lg", ctaAttention)}
             >
               Minta In-House Training
-              <ButtonIcon>
-                <ArrowRightIcon />
-              </ButtonIcon>
             </TrackedLink>
             <button type="button" onClick={() => apply(EMPTY, { type: "reset", value: "semua" })} className={buttonStyles("secondary", "lg")}>
               Reset Filter
